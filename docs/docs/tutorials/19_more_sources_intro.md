@@ -39,15 +39,19 @@ No API keys needed.
 ## 🔌 Setup
 
 ```sh
-pip install "sportsdataverse[sdvplot]"
+pip install --pre "sportsdataverse[sdvplot]"
 ```
+
+The `sdvplot` extra brings in sdvplot and matplotlib for the charts. `--pre` is needed while 0.2.0 is
+in beta.
 
 
 ```python
 import matplotlib.pyplot as plt
 import polars as pl
 
-from sportsdataverse import espn_content, f1, nbagl, thesportsdb
+from sportsdataverse import f1, nbagl
+from sportsdataverse.providers import espn_content, thesportsdb
 
 pl.Config.set_tbl_rows(10)
 pl.Config.set_fmt_str_lengths(60)
@@ -127,18 +131,15 @@ gsb.select([c for c in cols if c in gsb.columns]).head() if gsb is not None and 
 
 
 
-    shape: (5, 5)
-    ┌───────────────────┬────────────┬──────────────────────────────────┬────────────┬────────────┐
-    │ date              ┆ short_name ┆ status_type_detail               ┆ home_score ┆ away_score │
-    │ ---               ┆ ---        ┆ ---                              ┆ ---        ┆ ---        │
-    │ str               ┆ str        ┆ str                              ┆ str        ┆ str        │
-    ╞═══════════════════╪════════════╪══════════════════════════════════╪════════════╪════════════╡
-    │ 2026-11-07T00:00Z ┆ WES @ MNE  ┆ Fri, November 6th at 7:00 PM EST ┆ 0          ┆ 0          │
-    │ 2026-11-07T00:00Z ┆ LIN @ GBO  ┆ Fri, November 6th at 7:00 PM EST ┆ 0          ┆ 0          │
-    │ 2026-11-07T00:00Z ┆ CAP @ DEL  ┆ Fri, November 6th at 7:00 PM EST ┆ 0          ┆ 0          │
-    │ 2026-11-07T00:00Z ┆ RAP @ CPS  ┆ Fri, November 6th at 7:00 PM EST ┆ 0          ┆ 0          │
-    │ 2026-11-07T01:00Z ┆ NOB @ WCB  ┆ Fri, November 6th at 8:00 PM EST ┆ 0          ┆ 0          │
-    └───────────────────┴────────────┴──────────────────────────────────┴────────────┴────────────┘
+    shape: (2, 5)
+    ┌───────────────────┬────────────┬────────────────────┬────────────┬────────────┐
+    │ date              ┆ short_name ┆ status_type_detail ┆ home_score ┆ away_score │
+    │ ---               ┆ ---        ┆ ---                ┆ ---        ┆ ---        │
+    │ str               ┆ str        ┆ str                ┆ str        ┆ str        │
+    ╞═══════════════════╪════════════╪════════════════════╪════════════╪════════════╡
+    │ 2026-12-01T00:00Z ┆ MNE @ CPS  ┆ Final              ┆ 103        ┆ 105        │
+    │ 2026-12-01T01:00Z ┆ MHU @ RGV  ┆ Final              ┆ 114        ┆ 110        │
+    └───────────────────┴────────────┴────────────────────┴────────────┴────────────┘
 
 
 
@@ -318,17 +319,17 @@ news.select("published", "headline") if news is not None and news.height else "n
 
 
     shape: (5, 2)
-    ┌──────────────────────┬───────────────────────────────────────────────────────────┐
-    │ published            ┆ headline                                                  │
-    │ ---                  ┆ ---                                                       │
-    │ str                  ┆ str                                                       │
-    ╞══════════════════════╪═══════════════════════════════════════════════════════════╡
-    │ 2026-10-26T06:03:48Z ┆ Sacramento faces San Antonio on 3-game slide              │
-    │ 2026-10-26T06:03:46Z ┆ Cleveland and Minnesota meet in non-conference showdown   │
-    │ 2026-10-26T06:03:45Z ┆ Grizzlies play the Jazz, aim for 4th straight win         │
-    │ 2026-10-26T06:02:59Z ┆ Detroit plays New York on 3-game win streak               │
-    │ 2026-10-26T06:02:58Z ┆ Phoenix visits Oklahoma City after Booker's 43-point game │
-    └──────────────────────┴───────────────────────────────────────────────────────────┘
+    ┌──────────────────────┬───────────────────────────────────────────────────────────────┐
+    │ published            ┆ headline                                                      │
+    │ ---                  ┆ ---                                                           │
+    │ str                  ┆ str                                                           │
+    ╞══════════════════════╪═══════════════════════════════════════════════════════════════╡
+    │ 2026-12-01T03:40:32Z ┆ Jayson Tatum helps balanced Celtics bounce back with 125-101… │
+    │ 2026-12-01T03:34:31Z ┆ Sengun powers the Rockets past the Lakers 110-105 for their … │
+    │ 2026-12-01T03:15:31Z ┆ Coby White makes 7 3s and Hornets spoil debut of Wizards int… │
+    │ 2026-12-01T03:01:32Z ┆ Gilgeous-Alexander scores 31 as the Thunder beat the Nets 10… │
+    │ 2026-12-01T02:40:31Z ┆ John Collins scores season-high 33 points and banged-up Pist… │
+    └──────────────────────┴───────────────────────────────────────────────────────────────┘
 
 
 
