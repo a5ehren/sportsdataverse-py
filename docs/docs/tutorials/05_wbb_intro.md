@@ -47,7 +47,7 @@ Every accessor returns a tidy **polars** `DataFrame` by default — pass `return
 ## 🔌 Setup
 
 ```sh
-pip install sportsdataverse
+pip install --pre sportsdataverse
 ```
 
 **No API key needed** — the ESPN endpoints and the parquet releases are all public. 😊
@@ -248,8 +248,6 @@ if pbp is not None and isinstance(pbp, dict) and pbp.get('plays'):
 ```
 
     ✅ championship pbp
-
-
     plays shape: (443, 60) | components: ['gameId', 'plays', 'winprobability', 'boxscore', 'header', 'format', 'broadcasts', 'videos']
 
 
@@ -335,45 +333,45 @@ rankings = safe('rankings (AP/Coaches poll)', wbb.espn_wbb_rankings)
     │ i64     ┆ str       ┆ ---        ┆ str       ┆   ┆ ---       ┆ ---       ┆ str       ┆ ---       │
     │         ┆           ┆ str        ┆           ┆   ┆ str       ┆ str       ┆           ┆ str       │
     ╞═════════╪═══════════╪════════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪═══════════╡
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ SC        ┆ 73000a    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ SC        ┆ 73000a    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ CONN      ┆ 0c2340    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ MICH      ┆ 00274c    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ USC       ┆ 9d2235    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ TEX       ┆ af5c37    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ DUKE      ┆ 00539b    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ USC       ┆ 9d2235    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ MICH      ┆ 00274c    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ ND        ┆ 062340    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
     │ …       ┆ …         ┆ …          ┆ …         ┆ … ┆ …         ┆ …         ┆ …         ┆ …         │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ VAN       ┆ 000000    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ IOWA      ┆ 231f20    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ LSU       ┆ 461d76    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ LOU       ┆ c9001f    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ IOWA      ┆ 231f20    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ UCLA      ┆ 2774ae    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ UCLA      ┆ 2774ae    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ CONN      ┆ 0c2340    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
-    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ UNC       ┆ 7bafd4    ┆ https://a ┆ 2026-10-2 │
-    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 0T19:32Z  │
+    │ 1       ┆ AP Top 25 ┆ AP Poll    ┆ ap        ┆ … ┆ TCU       ┆ 4d1979    ┆ https://a ┆ 2026-12-1 │
+    │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ .espncdn. ┆ 4T20:13Z  │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ com/i/tea ┆           │
     │         ┆           ┆            ┆           ┆   ┆           ┆           ┆ mlo…      ┆           │
     └─────────┴───────────┴────────────┴───────────┴───┴───────────┴───────────┴───────────┴───────────┘
@@ -594,7 +592,7 @@ season_pbp = wbb.load_wbb_pbp(seasons=[2024])
 print('player_box:', player_box.shape, '| team_box:', team_box.shape, '| pbp:', season_pbp.shape)
 ```
 
-    player_box: (167412, 55) | team_box: (11796, 56) | pbp: (1908679, 70)
+    player_box: (167412, 66) | team_box: (11796, 87) | pbp: (1908679, 173)
 
 
 ### Recipe 1 — Win-probability ride of a championship 📈
@@ -713,16 +711,16 @@ top_scorers
     │ ---        ┆ ---                  ┆ ---                     ┆ ---   ┆ ---          ┆ ---  │
     │ i32        ┆ str                  ┆ str                     ┆ u32   ┆ i32          ┆ f64  │
     ╞════════════╪══════════════════════╪═════════════════════════╪═══════╪══════════════╪══════╡
-    │ 4712323    ┆ Lauren Audino        ┆ W Michigan              ┆ 30    ┆ 0            ┆ null │
-    │ 5176126    ┆ Cheyenne Pearson     ┆ South Alabama           ┆ 32    ┆ 0            ┆ null │
-    │ 5174262    ┆ Miyah Verse          ┆ Georgia                 ┆ 30    ┆ 0            ┆ null │
-    │ 5108603    ┆ Layla Curry          ┆ LMU                     ┆ 30    ┆ 0            ┆ null │
-    │ 5178158    ┆ Meadow Roland        ┆ UNLV                    ┆ 33    ┆ 0            ┆ null │
-    │ 4900386    ┆ Debbie Reese         ┆ South Alabama           ┆ 32    ┆ 0            ┆ null │
-    │ 5174509    ┆ Jessica Cooper       ┆ UAlbany                 ┆ 32    ┆ 0            ┆ null │
-    │ 4704174    ┆ Kennady Schenck      ┆ UIC                     ┆ 33    ┆ 0            ┆ null │
-    │ 5175903    ┆ Alana Goosby         ┆ Cal Poly                ┆ 31    ┆ 0            ┆ null │
-    │ 5178450    ┆ Maria Messling       ┆ W Illinois              ┆ 30    ┆ 0            ┆ null │
+    │ 5176131    ┆ Atria Dumas          ┆ Southern Miss           ┆ 34    ┆ 0            ┆ null │
+    │ 5178002    ┆ Sophia Rampulla      ┆ Milwaukee               ┆ 32    ┆ 0            ┆ null │
+    │ 4704705    ┆ Morgan Frank         ┆ Colgate                 ┆ 34    ┆ 0            ┆ null │
+    │ 4433791    ┆ Olivia Miles         ┆ Notre Dame              ┆ 35    ┆ 0            ┆ null │
+    │ 5108852    ┆ Taliya Council       ┆ NC A&T                  ┆ 34    ┆ 0            ┆ null │
+    │ 4433339    ┆ Anna Camden          ┆ Richmond                ┆ 35    ┆ 0            ┆ null │
+    │ 4595297    ┆ Chelby Koker         ┆ N Illinois              ┆ 31    ┆ 0            ┆ null │
+    │ 5175822    ┆ Mya Dotson           ┆ Charleston So           ┆ 30    ┆ 0            ┆ null │
+    │ 5175752    ┆ Alexis Hess          ┆ Kansas St               ┆ 34    ┆ 0            ┆ null │
+    │ 5174723    ┆ Jaylen Ponder        ┆ Coastal Car             ┆ 33    ┆ 0            ┆ null │
     └────────────┴──────────────────────┴─────────────────────────┴───────┴──────────────┴──────┘
 
 
@@ -846,16 +844,16 @@ three_pt
     │ ---     ┆ ---                            ┆ ---   ┆ --- ┆ ---  ┆ ---       │
     │ i32     ┆ str                            ┆ u32   ┆ i32 ┆ i32  ┆ f64       │
     ╞═════════╪════════════════════════════════╪═══════╪═════╪══════╪═══════════╡
-    │ 2250    ┆ Gonzaga Bulldogs               ┆ 36    ┆ 336 ┆ 849  ┆ 39.6      │
     │ 84      ┆ Indiana Hoosiers               ┆ 32    ┆ 268 ┆ 677  ┆ 39.6      │
+    │ 2250    ┆ Gonzaga Bulldogs               ┆ 36    ┆ 336 ┆ 849  ┆ 39.6      │
     │ 2579    ┆ South Carolina Gamecocks       ┆ 38    ┆ 253 ┆ 640  ┆ 39.5      │
     │ 149     ┆ Montana Lady Griz              ┆ 33    ┆ 357 ┆ 927  ┆ 38.5      │
     │ 66      ┆ Iowa State Cyclones            ┆ 33    ┆ 285 ┆ 745  ┆ 38.3      │
     │ 2086    ┆ Butler Bulldogs                ┆ 32    ┆ 266 ┆ 694  ┆ 38.3      │
-    │ 257     ┆ Richmond Spiders               ┆ 35    ┆ 320 ┆ 840  ┆ 38.1      │
     │ 2571    ┆ South Dakota State Jackrabbits ┆ 33    ┆ 223 ┆ 586  ┆ 38.1      │
+    │ 257     ┆ Richmond Spiders               ┆ 35    ┆ 320 ┆ 840  ┆ 38.1      │
     │ 2294    ┆ Iowa Hawkeyes                  ┆ 39    ┆ 426 ┆ 1132 ┆ 37.6      │
-    │ 213     ┆ Penn State Lady Lions          ┆ 35    ┆ 294 ┆ 787  ┆ 37.4      │
+    │ 127     ┆ Michigan State Spartans        ┆ 31    ┆ 283 ┆ 757  ┆ 37.4      │
     └─────────┴────────────────────────────────┴───────┴─────┴──────┴───────────┘
 
 
@@ -906,8 +904,8 @@ clutch
     │ Ta'Niya Latson       ┆ Florida St              ┆ 47           ┆ 65            │
     │ Cheyenne Stubbs      ┆ Utah State              ┆ 36           ┆ 62            │
     │ Chellia Watson       ┆ Buffalo                 ┆ 38           ┆ 61            │
-    │ Deja Kelly           ┆ North Carolina          ┆ 51           ┆ 59            │
     │ Lucy Olsen           ┆ Villanova               ┆ 39           ┆ 59            │
+    │ Deja Kelly           ┆ North Carolina          ┆ 51           ┆ 59            │
     └──────────────────────┴─────────────────────────┴──────────────┴───────────────┘
 
 
@@ -995,10 +993,10 @@ dd
     │ 4433403    ┆ Caitlin Clark        ┆ Iowa                    ┆ 24             │
     │ 4684384    ┆ Aneesah Morrow       ┆ LSU                     ┆ 22             │
     │ 4898966    ┆ Adrianna Smith       ┆ Maine                   ┆ 22             │
-    │ 4433404    ┆ Cameron Brink        ┆ Stanford                ┆ 20             │
     │ 4899516    ┆ Akasha Davis         ┆ Lamar                   ┆ 20             │
-    │ 5108550    ┆ Serah Williams       ┆ Wisconsin               ┆ 20             │
     │ 4898391    ┆ Phillipina Kyei      ┆ Oregon                  ┆ 20             │
+    │ 5108550    ┆ Serah Williams       ┆ Wisconsin               ┆ 20             │
+    │ 4433404    ┆ Cameron Brink        ┆ Stanford                ┆ 20             │
     └────────────┴──────────────────────┴─────────────────────────┴────────────────┘
 
 
@@ -1038,8 +1036,8 @@ defense
     │ 261     ┆ Vermont Catamounts        ┆ 37    ┆ 52.8    ┆ 59.4    ┆ 6.6     │
     │ 2450    ┆ Norfolk State Spartans    ┆ 33    ┆ 53.1    ┆ 67.0    ┆ 13.9    │
     │ 2670    ┆ VCU Rams                  ┆ 32    ┆ 53.2    ┆ 63.3    ┆ 10.1    │
-    │ 236     ┆ Chattanooga Mocs          ┆ 33    ┆ 54.5    ┆ 64.2    ┆ 9.7     │
     │ 2603    ┆ Saint Joseph's Hawks      ┆ 34    ┆ 54.5    ┆ 65.3    ┆ 10.8    │
+    │ 236     ┆ Chattanooga Mocs          ┆ 33    ┆ 54.5    ┆ 64.2    ┆ 9.7     │
     │ 526     ┆ Florida Gulf Coast Eagles ┆ 34    ┆ 55.0    ┆ 74.9    ┆ 19.9    │
     │ 2097    ┆ Campbell Fighting Camels  ┆ 31    ┆ 55.1    ┆ 60.8    ┆ 5.7     │
     │ 46      ┆ Georgetown Hoyas          ┆ 35    ┆ 55.1    ┆ 57.9    ┆ 2.8     │
@@ -1198,8 +1196,38 @@ Now go find the next national champion! 🏀🏆
 ```python
 from sportsdataverse.wbb import bart_wbb_ratings
 
-safe("bart_wbb ratings", lambda: bart_wbb_ratings(year=2025))
+# barttorvik.com answers HTTP 403 to cloud and CI machines, which is where the docs page is rendered.
+try:
+    bart = bart_wbb_ratings(year=2025)
+    print(f"✅ bart_wbb ratings: {bart.height} teams")
+except AssetFetchError as e:
+    bart = None
+    print("Torvik blocks automated requests; run this locally" if "HTTP 403" in str(e) else f"⏭️  bart_wbb ratings: {e}")
+bart
 
 ```
 
-    ⏭️  bart_wbb ratings: AssetFetchError: barttorvik.com/ncaaw/2025_team_results.csv answered HTTP 403
+    ✅ bart_wbb ratings: 362 teams
+
+
+
+
+
+    shape: (362, 45)
+    ┌──────┬────────────────────┬──────┬────────┬───┬────────────┬────────┬────────┬───────────┐
+    │ rank ┆ team               ┆ conf ┆ record ┆ … ┆ wab        ┆ wab_rk ┆ fun_rk ┆ adjt      │
+    │ ---  ┆ ---                ┆ ---  ┆ ---    ┆   ┆ ---        ┆ ---    ┆ ---    ┆ ---       │
+    │ i64  ┆ str                ┆ str  ┆ str    ┆   ┆ f64        ┆ i64    ┆ i64    ┆ f64       │
+    ╞══════╪════════════════════╪══════╪════════╪═══╪════════════╪════════╪════════╪═══════════╡
+    │ 1    ┆ Connecticut        ┆ BE   ┆ 37-3   ┆ … ┆ 11.481292  ┆ 5      ┆ 255    ┆ 68.403909 │
+    │ 2    ┆ South Carolina     ┆ SEC  ┆ 35-4   ┆ … ┆ 17.041359  ┆ 1      ┆ 84     ┆ 69.1252   │
+    │ 3    ┆ Texas              ┆ SEC  ┆ 35-4   ┆ … ┆ 14.870635  ┆ 3      ┆ 50     ┆ 68.714394 │
+    │ 4    ┆ Notre Dame         ┆ ACC  ┆ 28-6   ┆ … ┆ 10.991132  ┆ 7      ┆ 285    ┆ 73.889365 │
+    │ 5    ┆ USC                ┆ B10  ┆ 31-4   ┆ … ┆ 13.651253  ┆ 4      ┆ 61     ┆ 73.942824 │
+    │ …    ┆ …                  ┆ …    ┆ …      ┆ … ┆ …          ┆ …      ┆ …      ┆ …         │
+    │ 358  ┆ Cal St. Northridge ┆ BW   ┆ 4-25   ┆ … ┆ -22.720555 ┆ 357    ┆ 125    ┆ 72.822746 │
+    │ 359  ┆ Wagner             ┆ NEC  ┆ 8-21   ┆ … ┆ -19.451436 ┆ 329    ┆ 169    ┆ 67.76609  │
+    │ 360  ┆ LIU                ┆ NEC  ┆ 6-24   ┆ … ┆ -22.090721 ┆ 350    ┆ 158    ┆ 66.787731 │
+    │ 361  ┆ Delaware St.       ┆ MEAC ┆ 5-24   ┆ … ┆ -21.179273 ┆ 344    ┆ 299    ┆ 68.478292 │
+    │ 362  ┆ South Carolina St. ┆ MEAC ┆ 2-29   ┆ … ┆ -26.316194 ┆ 361    ┆ 214    ┆ 67.800973 │
+    └──────┴────────────────────┴──────┴────────┴───┴────────────┴────────┴────────┴───────────┘
