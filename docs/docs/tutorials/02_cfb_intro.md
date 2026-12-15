@@ -58,7 +58,8 @@ Everything returns a tidy **polars** `DataFrame` by default — pass
 ## 🔌 Setup
 
 ```sh
-pip install sportsdataverse
+pip install --pre sportsdataverse
+pip install --pre "sportsdataverse[sdvplot]"   # optional: the win-probability chart
 ```
 
 No API key required. The `load_cfb_*` loaders read public parquet from the
@@ -253,7 +254,7 @@ pbp.select(have).head() if have else 'pbp not published for these seasons right 
 ```
 
     ✅ load_cfb_pbp 2023
-    pbp season: 2023 | pbp shape: (153945, 506)
+    pbp season: 2023 | pbp shape: (153867, 639)
 
 
 
@@ -266,11 +267,56 @@ pbp.select(have).head() if have else 'pbp not published for these seasons right 
     │ i64       ┆ str                 ┆ i64  ┆ i64      ┆ f64       ┆ f64       │
     ╞═══════════╪═════════════════════╪══════╪══════════╪═══════════╪═══════════╡
     │ 401523986 ┆ San José State      ┆ 1    ┆ 10       ┆ 0.0       ┆ 0.0       │
-    │ 401523986 ┆ San José State      ┆ 1    ┆ 10       ┆ -0.609018 ┆ -0.0051   │
-    │ 401523986 ┆ San José State      ┆ 2    ┆ 10       ┆ 2.424552  ┆ 0.008039  │
-    │ 401523986 ┆ San José State      ┆ 1    ┆ 10       ┆ 0.156885  ┆ -0.000819 │
-    │ 401523986 ┆ San José State      ┆ 2    ┆ 5        ┆ -1.096584 ┆ -0.003242 │
+    │ 401523986 ┆ San José State      ┆ 1    ┆ 10       ┆ -0.602554 ┆ -0.005923 │
+    │ 401523986 ┆ San José State      ┆ 2    ┆ 10       ┆ 2.418056  ┆ 0.009736  │
+    │ 401523986 ┆ San José State      ┆ 1    ┆ 10       ┆ 0.150372  ┆ 0.000019  │
+    │ 401523986 ┆ San José State      ┆ 2    ┆ 5        ┆ -1.102974 ┆ -0.003264 │
     └───────────┴─────────────────────┴──────┴──────────┴───────────┴───────────┘
+
+
+
+### 📈 Chart: win probability in team colours
+
+`home_wp_before` is the home side's win probability before each play.
+[sdvplot](https://sdvplot.sportsdataverse.org/)'s `team_colors` turns ESPN abbreviations into each
+school's colour, so the area above 0.5 is the home team's and the area below the visitor's.
+
+
+```python
+# Needs the plotting extra: pip install --pre "sportsdataverse[sdvplot]"
+from IPython.display import Markdown, display
+
+try:
+    import matplotlib.pyplot as plt
+    import sdvplot
+except ImportError:
+    plt = None
+
+if plt is None or 'home_wp_before' not in pbp.columns:
+    display(Markdown('_Chart skipped: it needs `pip install --pre "sportsdataverse[sdvplot]"` and a loaded pbp season._'))
+else:
+    game = pbp.filter((pl.col('homeTeamAbbrev') == 'MICH') & (pl.col('awayTeamAbbrev') == 'OSU'))
+    if game.height == 0:  # another season loaded: chart its first game instead
+        game = pbp.filter(pl.col('game_id') == pbp['game_id'][0])
+    wp = game.sort('game_play_number').drop_nulls('home_wp_before')
+    home, away = wp['homeTeamAbbrev'][0], wp['awayTeamAbbrev'][0]
+    home_color, away_color = sdvplot.team_colors('cfb', [home, away])
+    x, y = wp['game_play_number'].to_numpy(), wp['home_wp_before'].to_numpy()
+
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.fill_between(x, 0.5, y, where=y >= 0.5, interpolate=True, color=home_color, label=home)
+    ax.fill_between(x, 0.5, y, where=y < 0.5, interpolate=True, color=away_color, label=away)
+    ax.set_ylim(0, 1)
+    ax.set_xlabel('Play number')
+    ax.set_ylabel(f'{home} win probability')
+    ax.set_title(f'{away} at {home}, {PBP_SEASON}')
+    ax.legend(loc='upper left')
+    plt.show()
+```
+
+
+
+![png](02_cfb_intro_files/02_cfb_intro_15_0.png)
 
 
 
@@ -445,17 +491,17 @@ out
     │ ---        ┆ ---   ┆ ---          │
     │ str        ┆ u32   ┆ f64          │
     ╞════════════╪═══════╪══════════════╡
-    │ LSU        ┆ 946   ┆ 0.38         │
-    │ Oregon     ┆ 1052  ┆ 0.311        │
+    │ LSU        ┆ 938   ┆ 0.385        │
+    │ Oregon     ┆ 1052  ┆ 0.312        │
     │ Georgia    ┆ 1064  ┆ 0.24         │
-    │ USC        ┆ 958   ┆ 0.207        │
-    │ Washington ┆ 1121  ┆ 0.18         │
+    │ USC        ┆ 958   ┆ 0.199        │
+    │ Washington ┆ 1120  ┆ 0.181        │
     │ …          ┆ …     ┆ …            │
-    │ Alabama    ┆ 1030  ┆ 0.147        │
-    │ Michigan   ┆ 1036  ┆ 0.143        │
-    │ Missouri   ┆ 1004  ┆ 0.141        │
-    │ Texas      ┆ 1106  ┆ 0.14         │
-    │ Notre Dame ┆ 917   ┆ 0.14         │
+    │ Alabama    ┆ 1030  ┆ 0.14         │
+    │ Missouri   ┆ 1004  ┆ 0.14         │
+    │ Michigan   ┆ 1036  ┆ 0.139        │
+    │ Notre Dame ┆ 917   ┆ 0.138        │
+    │ Ole Miss   ┆ 989   ┆ 0.134        │
     └────────────┴───────┴──────────────┘
 
 
@@ -499,14 +545,14 @@ out
     ╞═══════════════════╪═════════╡
     │ Defensive Back    ┆ 26      │
     │ Offensive Lineman ┆ 21      │
-    │ Linebacker        ┆ 18      │
     │ Wide Receiver     ┆ 18      │
-    │ Defensive Lineman ┆ 12      │
+    │ Linebacker        ┆ 18      │
     │ Defensive End     ┆ 12      │
+    │ Defensive Lineman ┆ 12      │
     │ Running Back      ┆ 11      │
     │ Tight End         ┆ 10      │
-    │ Place Kicker      ┆ 6       │
     │ Quarterback       ┆ 6       │
+    │ Place Kicker      ┆ 6       │
     └───────────────────┴─────────┘
 
 
@@ -604,16 +650,16 @@ standings_tbl.head(10)
     │ ---                      ┆ ---  ┆ ---    ┆ ---     │
     │ str                      ┆ u32  ┆ u32    ┆ f64     │
     ╞══════════════════════════╪══════╪════════╪═════════╡
-    │ South Dakota State       ┆ 15   ┆ 0      ┆ 1.0     │
     │ Harding                  ┆ 15   ┆ 0      ┆ 1.0     │
+    │ South Dakota State       ┆ 15   ┆ 0      ┆ 1.0     │
     │ Michigan                 ┆ 15   ┆ 0      ┆ 1.0     │
+    │ North Central College    ┆ 14   ┆ 1      ┆ 0.933   │
+    │ Colorado School of Mines ┆ 14   ┆ 1      ┆ 0.933   │
     │ SUNY Cortland            ┆ 14   ┆ 1      ┆ 0.933   │
     │ Washington               ┆ 14   ┆ 1      ┆ 0.933   │
-    │ Colorado School of Mines ┆ 14   ┆ 1      ┆ 0.933   │
-    │ North Central College    ┆ 14   ┆ 1      ┆ 0.933   │
     │ Randolph Macon           ┆ 13   ┆ 1      ┆ 0.929   │
-    │ Wartburg                 ┆ 13   ┆ 1      ┆ 0.929   │
-    │ Florida State            ┆ 13   ┆ 1      ┆ 0.929   │
+    │ Georgia                  ┆ 13   ┆ 1      ┆ 0.929   │
+    │ Liberty                  ┆ 13   ┆ 1      ┆ 0.929   │
     └──────────────────────────┴──────┴────────┴─────────┘
 
 
@@ -643,23 +689,23 @@ power.head(15)
 
 
     shape: (15, 6)
-    ┌──────────┬───────────────┬──────────┬─────────────┬─────────────┬───────┐
-    │ net_rank ┆ team          ┆ adj_net  ┆ adj_off_epa ┆ adj_def_epa ┆ games │
-    │ ---      ┆ ---           ┆ ---      ┆ ---         ┆ ---         ┆ ---   │
-    │ i64      ┆ str           ┆ f64      ┆ f64         ┆ f64         ┆ i64   │
-    ╞══════════╪═══════════════╪══════════╪═════════════╪═════════════╪═══════╡
-    │ 1        ┆ Oregon        ┆ 0.486063 ┆ 0.328165    ┆ -0.157897   ┆ 13    │
-    │ 2        ┆ Ohio State    ┆ 0.46467  ┆ 0.182749    ┆ -0.281921   ┆ 12    │
-    │ 3        ┆ Michigan      ┆ 0.431085 ┆ 0.205671    ┆ -0.225414   ┆ 15    │
-    │ 4        ┆ Georgia       ┆ 0.420475 ┆ 0.26391     ┆ -0.156565   ┆ 13    │
-    │ 5        ┆ Oklahoma      ┆ 0.401535 ┆ 0.22448     ┆ -0.177056   ┆ 13    │
-    │ …        ┆ …             ┆ …        ┆ …           ┆ …           ┆ …     │
-    │ 11       ┆ Missouri      ┆ 0.293728 ┆ 0.13169     ┆ -0.162038   ┆ 12    │
-    │ 12       ┆ Florida State ┆ 0.274252 ┆ 0.094095    ┆ -0.180156   ┆ 13    │
-    │ 13       ┆ Tennessee     ┆ 0.268064 ┆ 0.123445    ┆ -0.14462    ┆ 12    │
-    │ 14       ┆ Kansas State  ┆ 0.264411 ┆ 0.155379    ┆ -0.109032   ┆ 12    │
-    │ 15       ┆ Washington    ┆ 0.248367 ┆ 0.208181    ┆ -0.040186   ┆ 15    │
-    └──────────┴───────────────┴──────────┴─────────────┴─────────────┴───────┘
+    ┌──────────┬────────────┬──────────┬─────────────┬─────────────┬───────┐
+    │ net_rank ┆ team       ┆ adj_net  ┆ adj_off_epa ┆ adj_def_epa ┆ games │
+    │ ---      ┆ ---        ┆ ---      ┆ ---         ┆ ---         ┆ ---   │
+    │ i64      ┆ str        ┆ f64      ┆ f64         ┆ f64         ┆ i64   │
+    ╞══════════╪════════════╪══════════╪═════════════╪═════════════╪═══════╡
+    │ 1        ┆ Oregon     ┆ 0.546233 ┆ 0.373321    ┆ -0.172911   ┆ 13    │
+    │ 2        ┆ Michigan   ┆ 0.474181 ┆ 0.226058    ┆ -0.248123   ┆ 15    │
+    │ 3        ┆ Georgia    ┆ 0.457064 ┆ 0.310985    ┆ -0.146079   ┆ 13    │
+    │ 4        ┆ Ohio State ┆ 0.424329 ┆ 0.207459    ┆ -0.21687    ┆ 12    │
+    │ 5        ┆ LSU        ┆ 0.381218 ┆ 0.484463    ┆ 0.103245    ┆ 12    │
+    │ …        ┆ …          ┆ …        ┆ …           ┆ …           ┆ …     │
+    │ 11       ┆ Missouri   ┆ 0.276785 ┆ 0.152412    ┆ -0.124373   ┆ 12    │
+    │ 12       ┆ Alabama    ┆ 0.259859 ┆ 0.11793     ┆ -0.141929   ┆ 13    │
+    │ 13       ┆ Arizona    ┆ 0.250939 ┆ 0.175561    ┆ -0.075378   ┆ 12    │
+    │ 14       ┆ Tennessee  ┆ 0.246846 ┆ 0.147751    ┆ -0.099094   ┆ 12    │
+    │ 15       ┆ Louisville ┆ 0.235541 ┆ 0.081101    ┆ -0.15444    ┆ 12    │
+    └──────────┴────────────┴──────────┴─────────────┴─────────────┴───────┘
 
 
 
@@ -704,9 +750,9 @@ gamelog.head(16) if gamelog.height else f'no games found for {team}'
     │ ---  ┆ ---           ┆ ---     ┆ ---         ┆ ---    ┆ ---          │
     │ i64  ┆ str           ┆ i64     ┆ i64         ┆ i64    ┆ bool         │
     ╞══════╪═══════════════╪═════════╪═════════════╪════════╪══════════════╡
-    │ 1    ┆ Washington    ┆ 34      ┆ 13          ┆ 21     ┆ true         │
-    │ 1    ┆ East Carolina ┆ 30      ┆ 3           ┆ 27     ┆ false        │
     │ 1    ┆ Alabama       ┆ 27      ┆ 20          ┆ 7      ┆ true         │
+    │ 1    ┆ East Carolina ┆ 30      ┆ 3           ┆ 27     ┆ false        │
+    │ 1    ┆ Washington    ┆ 34      ┆ 13          ┆ 21     ┆ true         │
     │ 2    ┆ UNLV          ┆ 35      ┆ 7           ┆ 28     ┆ false        │
     │ 3    ┆ Bowling Green ┆ 31      ┆ 6           ┆ 25     ┆ false        │
     │ …    ┆ …             ┆ …       ┆ …           ┆ …      ┆ …            │
@@ -756,17 +802,17 @@ out
     │ ---                ┆ ---     ┆ ---      ┆ ---          │
     │ str                ┆ u32     ┆ i64      ┆ f64          │
     ╞════════════════════╪═════════╪══════════╪══════════════╡
-    │ Ollie Gordon II    ┆ 280     ┆ 1762     ┆ 0.074        │
-    │ Kimani Vidal       ┆ 288     ┆ 1600     ┆ 0.019        │
-    │ Cody Schrader      ┆ 274     ┆ 1585     ┆ 0.129        │
-    │ Tahj Brooks        ┆ 289     ┆ 1570     ┆ 0.195        │
-    │ Omarion Hampton    ┆ 243     ┆ 1503     ┆ 0.115        │
+    │ Ollie Gordon II    ┆ 282     ┆ 1767     ┆ 0.077        │
+    │ Kimani Vidal       ┆ 289     ┆ 1669     ┆ 0.031        │
+    │ Cody Schrader      ┆ 274     ┆ 1585     ┆ 0.127        │
+    │ Tahj Brooks        ┆ 290     ┆ 1576     ┆ 0.199        │
+    │ Omarion Hampton    ┆ 244     ┆ 1520     ┆ 0.098        │
     │ …                  ┆ …       ┆ …        ┆ …            │
-    │ Makhi Hughes       ┆ 255     ┆ 1365     ┆ 0.048        │
-    │ Ismail Mahdi       ┆ 217     ┆ 1362     ┆ 0.134        │
+    │ Makhi Hughes       ┆ 255     ┆ 1365     ┆ 0.051        │
+    │ Ismail Mahdi       ┆ 217     ┆ 1362     ┆ 0.129        │
     │ Jaydn Ott          ┆ 245     ┆ 1350     ┆ -0.006       │
-    │ Ashton Jeanty      ┆ 212     ┆ 1340     ┆ 0.107        │
-    │ Marcus Carroll     ┆ 273     ┆ 1340     ┆ 0.031        │
+    │ Ashton Jeanty      ┆ 213     ┆ 1341     ┆ 0.119        │
+    │ Marcus Carroll     ┆ 273     ┆ 1340     ┆ 0.032        │
     └────────────────────┴─────────┴──────────┴──────────────┘
 
 
@@ -1011,6 +1057,8 @@ rankings = safe('ESPN rankings (polls)', sdv.cfb.espn_cfb_rankings)
 ```
 
     ✅ ESPN standings
+
+
     ✅ ESPN rankings (polls)
 
 
@@ -1027,14 +1075,14 @@ rankings = safe('ESPN rankings (polls)', sdv.cfb.espn_cfb_rankings)
     ╞════════════╪════════════╪═════════╪════════════╪═══╪════════════╪═══════════╪═══════════╪════════╡
     │ American   ┆ American   ┆ 2636    ┆ Roadrunner ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
     │ Conference ┆            ┆         ┆ s          ┆   ┆            ┆           ┆           ┆        │
+    │ American   ┆ American   ┆ 2226    ┆ Owls       ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
+    │ Conference ┆            ┆         ┆            ┆   ┆            ┆           ┆           ┆        │
     │ American   ┆ American   ┆ 235     ┆ Tigers     ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
     │ Conference ┆            ┆         ┆            ┆   ┆            ┆           ┆           ┆        │
     │ American   ┆ American   ┆ 249     ┆ Mean Green ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
     │ Conference ┆            ┆         ┆            ┆   ┆            ┆           ┆           ┆        │
     │ American   ┆ American   ┆ 349     ┆ Black      ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
     │ Conference ┆            ┆         ┆ Knights    ┆   ┆            ┆           ┆           ┆        │
-    │ American   ┆ American   ┆ 2226    ┆ Owls       ┆ … ┆ null       ┆ null      ┆ null      ┆ null   │
-    │ Conference ┆            ┆         ┆            ┆   ┆            ┆           ┆           ┆        │
     └────────────┴────────────┴─────────┴────────────┴───┴────────────┴───────────┴───────────┴────────┘
 
 

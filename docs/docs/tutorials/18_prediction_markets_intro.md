@@ -39,11 +39,11 @@ it places no orders.
 ## 🔌 Setup
 
 ```sh
-pip install sportsdataverse
+pip install --pre sportsdataverse matplotlib
 ```
 
-The Kalshi and Polymarket helpers take their paging arguments (`limit`, `offset`) as strings, the way
-the APIs document them.
+matplotlib is only for the charts. The Kalshi and Polymarket helpers take their paging arguments
+(`limit`, `offset`) as strings, the way the APIs document them.
 
 
 ```python
@@ -128,22 +128,22 @@ series = safe("Kalshi sports series", lambda: odds.kalshi_series_list(category="
 
 
     shape: (10, 3)
-    ┌────────────────────┬─────────────────────────────────────────────────────────┬───────────┐
-    │ ticker             ┆ title                                                   ┆ frequency │
-    │ ---                ┆ ---                                                     ┆ ---       │
-    │ str                ┆ str                                                     ┆ str       │
-    ╞════════════════════╪═════════════════════════════════════════════════════════╪═══════════╡
-    │ KXNCAAMBBIG12REG   ┆ Men's College Basketball Big 12 Regular Season Champion ┆ custom    │
-    │ KXNFLDRAFTSELECT   ┆ NFL Draft Exact Selection                               ┆ custom    │
-    │ KXNCAAF1HFT        ┆ College Football 1st Half Fulltime Result               ┆ custom    │
-    │ KXNCAAWBTOTAL      ┆ Women's College Basketball Total Points                 ┆ custom    │
-    │ KXNHLNORRIS        ┆ NHL James Norris Memorial Trophy                        ┆ annual    │
-    │ KXNCAAFFIRSTTDTEAM ┆ College Football First Team to Score a Touchdown        ┆ custom    │
-    │ KXNFLCAREERRSHTDS  ┆ NFL Career Rushing Touchdowns                           ┆ custom    │
-    │ KXNFLCAREERPASSYDS ┆ NFL Career Passing Yards                                ┆ custom    │
-    │ KXNBA2QTOTAL       ┆ NBA 2nd Quarter Total                                   ┆ custom    │
-    │ KXNBAGAMES         ┆ NBA games                                               ┆ daily     │
-    └────────────────────┴─────────────────────────────────────────────────────────┴───────────┘
+    ┌────────────────────┬──────────────────────────────────────────┬───────────┐
+    │ ticker             ┆ title                                    ┆ frequency │
+    │ ---                ┆ ---                                      ┆ ---       │
+    │ str                ┆ str                                      ┆ str       │
+    ╞════════════════════╪══════════════════════════════════════════╪═══════════╡
+    │ KXNCAAWBAPRANK     ┆ Women's College Basketball AP Poll       ┆ custom    │
+    │ KXNBASERIESROADWIN ┆ NBA Series 1st Road Win                  ┆ custom    │
+    │ KXNCAABBGAME       ┆ College Baseball Game                    ┆ custom    │
+    │ KXNCAAFAWARD       ┆ College Football Award Winner            ┆ custom    │
+    │ KXNCAAMB2H         ┆ Men's College Basketball 2nd Half Winner ┆ custom    │
+    │ KXNBASTOCK         ┆ NBA Player Steals + Blocks               ┆ custom    │
+    │ KXNBAFINALSVIEWER  ┆ NBA finals viewership                    ┆ custom    │
+    │ KXNBALASTTOLOSE    ┆ NBA Last Undefeated Team                 ┆ custom    │
+    │ KXNCAAWBWINS       ┆ Women's College Basketball Win Totals    ┆ custom    │
+    │ KXNBAEFINMVP       ┆ NBA Eastern Conference Finals MVP        ┆ annual    │
+    └────────────────────┴──────────────────────────────────────────┴───────────┘
 
 
 
@@ -164,7 +164,7 @@ mkts.select([c for c in cols if c in mkts.columns]) if mkts is not None and mkts
 ```
 
     ✅ Kalshi NFL events
-    ✅ markets KXNFLGAME-26OCT26DALPHI
+    ✅ markets KXNFLGAME-26DEC17SFLAC
 
 
 
@@ -177,10 +177,10 @@ mkts.select([c for c in cols if c in mkts.columns]) if mkts is not None and mkts
     │ str             ┆ str             ┆ ---            ┆ ---            ┆ ---            ┆ str       │
     │                 ┆                 ┆ str            ┆ str            ┆ str            ┆           │
     ╞═════════════════╪═════════════════╪════════════════╪════════════════╪════════════════╪═══════════╡
-    │ KXNFLGAME-26OCT ┆ Philadelphia    ┆ 0.3100         ┆ 0.3200         ┆ 0.3200         ┆ 721704.90 │
-    │ 26DALPHI-PHI    ┆ wins            ┆                ┆                ┆                ┆           │
-    │ KXNFLGAME-26OCT ┆ Dallas wins     ┆ 0.6700         ┆ 0.6800         ┆ 0.6800         ┆ 556008.54 │
-    │ 26DALPHI-DAL    ┆                 ┆                ┆                ┆                ┆           │
+    │ KXNFLGAME-26DEC ┆ San Francisco   ┆ 0.8500         ┆ 0.8600         ┆ 0.8500         ┆ 949099.79 │
+    │ 17SFLAC-SF      ┆ wins            ┆                ┆                ┆                ┆           │
+    │ KXNFLGAME-26DEC ┆ Los Angeles C   ┆ 0.1400         ┆ 0.1500         ┆ 0.1500         ┆ 889038.84 │
+    │ 17SFLAC-LAC     ┆ wins            ┆                ┆                ┆                ┆           │
     └─────────────────┴─────────────────┴────────────────┴────────────────┴────────────────┴───────────┘
 
 
@@ -207,7 +207,7 @@ else:
     print("no order book to draw")
 ```
 
-    ✅ order book KXNFLGAME-26OCT26DALPHI-PHI
+    ✅ order book KXNFLGAME-26DEC17SFLAC-SF
 
 
 
@@ -222,7 +222,7 @@ trades = safe(f"trades {ticker}", lambda: odds.kalshi_trades(limit="20", ticker=
 trades.head() if trades is not None and trades.height else "no recent trades"
 ```
 
-    ✅ trades KXNFLGAME-26OCT26DALPHI-PHI
+    ✅ trades KXNFLGAME-26DEC17SFLAC-SF
 
 
 
@@ -235,26 +235,26 @@ trades.head() if trades is not None and trades.height else "no recent trades"
     │ str      ┆ ---       ┆ ---       ┆ ---       ┆   ┆ ---       ┆ str       ┆ str       ┆ ---       │
     │          ┆ str       ┆ bool      ┆ str       ┆   ┆ str       ┆           ┆           ┆ str       │
     ╞══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪═══════════╡
-    │ 14.91    ┆ 2026-10-2 ┆ false     ┆ 0.6800    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 0724ab06- ┆ 0.3200    │
-    │          ┆ 6T08:23:2 ┆           ┆           ┆   ┆           ┆ -26OCT26D ┆ 0b29-83ff ┆           │
-    │          ┆ 1.219164Z ┆           ┆           ┆   ┆           ┆ ALPHI-PHI ┆ -908c-143 ┆           │
-    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 3676aadb8 ┆           │
-    │ 13.60    ┆ 2026-10-2 ┆ false     ┆ 0.6800    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 0724ab04- ┆ 0.3200    │
-    │          ┆ 6T08:22:5 ┆           ┆           ┆   ┆           ┆ -26OCT26D ┆ 9589-bb73 ┆           │
-    │          ┆ 6.209996Z ┆           ┆           ┆   ┆           ┆ ALPHI-PHI ┆ -fac8-d87 ┆           │
-    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 33fc7cacc ┆           │
-    │ 74.57    ┆ 2026-10-2 ┆ false     ┆ 0.6800    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 0724ab0a- ┆ 0.3200    │
-    │          ┆ 6T08:22:1 ┆           ┆           ┆   ┆           ┆ -26OCT26D ┆ d069-a4cb ┆           │
-    │          ┆ 9.463875Z ┆           ┆           ┆   ┆           ┆ ALPHI-PHI ┆ -0c9f-96b ┆           │
-    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 2df68711c ┆           │
-    │ 5.00     ┆ 2026-10-2 ┆ false     ┆ 0.6800    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 0724ab09- ┆ 0.3200    │
-    │          ┆ 6T08:22:0 ┆           ┆           ┆   ┆           ┆ -26OCT26D ┆ 97e9-8d3b ┆           │
-    │          ┆ 7.376608Z ┆           ┆           ┆   ┆           ┆ ALPHI-PHI ┆ -0d60-b19 ┆           │
-    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ abf761e48 ┆           │
-    │ 5.62     ┆ 2026-10-2 ┆ false     ┆ 0.6900    ┆ … ┆ no        ┆ KXNFLGAME ┆ 0724a83f- ┆ 0.3100    │
-    │          ┆ 6T08:22:0 ┆           ┆           ┆   ┆           ┆ -26OCT26D ┆ ed09-b1ce ┆           │
-    │          ┆ 5.713199Z ┆           ┆           ┆   ┆           ┆ ALPHI-PHI ┆ -5a65-27c ┆           │
-    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 3abf8693f ┆           │
+    │ 6.29     ┆ 2026-12-1 ┆ false     ┆ 0.1500    ┆ … ┆ no        ┆ KXNFLGAME ┆ 072b92a7- ┆ 0.8500    │
+    │          ┆ 5T10:42:5 ┆           ┆           ┆   ┆           ┆ -26DEC17S ┆ be11-88da ┆           │
+    │          ┆ 3.849302Z ┆           ┆           ┆   ┆           ┆ FLAC-SF   ┆ -330d-77a ┆           │
+    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 263708c1a ┆           │
+    │ 17.27    ┆ 2026-12-1 ┆ false     ┆ 0.1400    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 072b93f6- ┆ 0.8600    │
+    │          ┆ 5T10:41:4 ┆           ┆           ┆   ┆           ┆ -26DEC17S ┆ fbb1-9698 ┆           │
+    │          ┆ 7.347016Z ┆           ┆           ┆   ┆           ┆ FLAC-SF   ┆ -557c-4aa ┆           │
+    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 86e46fd61 ┆           │
+    │ 4.00     ┆ 2026-12-1 ┆ false     ┆ 0.1400    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 072b93f1- ┆ 0.8600    │
+    │          ┆ 5T10:41:0 ┆           ┆           ┆   ┆           ┆ -26DEC17S ┆ a431-8090 ┆           │
+    │          ┆ 3.834488Z ┆           ┆           ┆   ┆           ┆ FLAC-SF   ┆ -5699-15a ┆           │
+    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ b0e5ec019 ┆           │
+    │ 5.75     ┆ 2026-12-1 ┆ false     ┆ 0.1400    ┆ … ┆ yes       ┆ KXNFLGAME ┆ 072b93f1- ┆ 0.8600    │
+    │          ┆ 5T10:40:5 ┆           ┆           ┆   ┆           ┆ -26DEC17S ┆ d751-8618 ┆           │
+    │          ┆ 6.74251Z  ┆           ┆           ┆   ┆           ┆ FLAC-SF   ┆ -7198-39f ┆           │
+    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ c3c8d00dd ┆           │
+    │ 23.03    ┆ 2026-12-1 ┆ false     ┆ 0.1500    ┆ … ┆ no        ┆ KXNFLGAME ┆ 072b92bf- ┆ 0.8500    │
+    │          ┆ 5T10:40:5 ┆           ┆           ┆   ┆           ┆ -26DEC17S ┆ 2dd1-ad3a ┆           │
+    │          ┆ 1.033199Z ┆           ┆           ┆   ┆           ┆ FLAC-SF   ┆ -5e5d-13f ┆           │
+    │          ┆           ┆           ┆           ┆   ┆           ┆           ┆ 0c5e32826 ┆           │
     └──────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴───────────┘
 
 
@@ -311,21 +311,23 @@ pmk.select("question", "outcomes", "outcome_prices", "volume") if pmk is not Non
 
 
     shape: (5, 4)
-    ┌─────────────────────────────────┬────────────────────────────┬────────────────────┬───────────┐
-    │ question                        ┆ outcomes                   ┆ outcome_prices     ┆ volume    │
-    │ ---                             ┆ ---                        ┆ ---                ┆ ---       │
-    │ str                             ┆ str                        ┆ str                ┆ str       │
-    ╞═════════════════════════════════╪════════════════════════════╪════════════════════╪═══════════╡
-    │ Will York City FC win on        ┆ ["Yes", "No"]              ┆ ["0.295", "0.705"] ┆ 99.997143 │
-    │ 2026-10-03?                     ┆                            ┆                    ┆           │
-    │ Sheffield Wednesday FC vs.      ┆ ["Over", "Under"]          ┆ ["0.17", "0.83"]   ┆ 99.996667 │
-    │ Cambridge United FC: O/U 4.5    ┆                            ┆                    ┆           │
-    │ Al Ahli Saudi FC vs. Al Gharafa ┆ ["Over", "Under"]          ┆ ["0.17", "0.83"]   ┆ 99.996667 │
-    │ SC: O/U 5.5                     ┆                            ┆                    ┆           │
-    │ Spread: Como 1907 (-1.5)        ┆ ["Como 1907", "Torino FC"] ┆ ["0.315", "0.685"] ┆ 99.992259 │
-    │ Rot-Weiss Essen vs. RB Leipzig: ┆ ["Over", "Under"]          ┆ ["0.17", "0.83"]   ┆ 99.991177 │
-    │ O/U 5.5                         ┆                            ┆                    ┆           │
-    └─────────────────────────────────┴────────────────────────────┴────────────────────┴───────────┘
+    ┌───────────────────────────────┬───────────────────────────────┬──────────────────────┬───────────┐
+    │ question                      ┆ outcomes                      ┆ outcome_prices       ┆ volume    │
+    │ ---                           ┆ ---                           ┆ ---                  ┆ ---       │
+    │ str                           ┆ str                           ┆ str                  ┆ str       │
+    ╞═══════════════════════════════╪═══════════════════════════════╪══════════════════════╪═══════════╡
+    │ M25 Punta Cana: Aleksander    ┆ ["Aleksander Chayka", "Junior ┆ ["0.565", "0.435"]   ┆ 9.999999  │
+    │ Chayka vs Junior Tavarez      ┆ Tavarez"]                     ┆                      ┆           │
+    │ Exact Score: Manchester City  ┆ ["Yes", "No"]                 ┆ ["0.0385", "0.9615"] ┆ 99.999973 │
+    │ FC 1 - 1 Bradford City AFC?   ┆                               ┆                      ┆           │
+    │ Will Ethereum reach $1,650 on ┆ ["Yes", "No"]                 ┆ ["0.003", "0.997"]   ┆ 999.987   │
+    │ December 15?                  ┆                               ┆                      ┆           │
+    │ Game Spread: Mitsuki Wei Kang ┆ ["Mitsuki Wei Kang Leong",    ┆ ["0.5", "0.5"]       ┆ 999.98    │
+    │ Leong (-3.5) vs Pawit         ┆ "Pawit Sornlaksup"]           ┆                      ┆           │
+    │ Sornlaks…                     ┆                               ┆                      ┆           │
+    │ Southport FC vs. Macclesfield ┆ ["Over", "Under"]             ┆ ["0.525", "0.475"]   ┆ 99.992197 │
+    │ FC: O/U 2.5                   ┆                               ┆                      ┆           │
+    └───────────────────────────────┴───────────────────────────────┴──────────────────────┴───────────┘
 
 
 
@@ -352,7 +354,7 @@ out
     │ ---   │
     │ str   │
     ╞═══════╡
-    │ 0.295 │
+    │ 0.565 │
     └───────┘
 
 
