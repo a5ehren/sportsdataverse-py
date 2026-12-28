@@ -54,7 +54,8 @@ releases — fast and reliable. Click any name for the full reference.
 ## 🔌 Setup
 
 ```sh
-pip install sportsdataverse
+pip install --pre sportsdataverse
+pip install --pre "sportsdataverse[sdvplot,sportypy]"   # optional: the shot chart
 ```
 
 No API key needed — ESPN's public endpoints and the data releases are open. 😊
@@ -188,23 +189,22 @@ cols = ['team_display_name', 'wins', 'losses', 'win_percent', 'games_behind',
 
 
     shape: (10, 7)
-    ┌───────────────────────┬──────┬────────┬─────────────┬──────────────┬────────────────────┬────────┐
-    │ team_display_name     ┆ wins ┆ losses ┆ win_percent ┆ games_behind ┆ point_differential ┆ streak │
-    │ ---                   ┆ ---  ┆ ---    ┆ ---         ┆ ---          ┆ ---                ┆ ---    │
-    │ str                   ┆ f64  ┆ f64    ┆ f64         ┆ f64          ┆ f64                ┆ f64    │
-    ╞═══════════════════════╪══════╪════════╪═════════════╪══════════════╪════════════════════╪════════╡
-    │ Detroit Pistons       ┆ 3.0  ┆ 0.0    ┆ 1.0         ┆ 0.0          ┆ 38.0               ┆ 3.0    │
-    │ Portland Trail        ┆ 2.0  ┆ 0.0    ┆ 1.0         ┆ 0.5          ┆ 49.0               ┆ 2.0    │
-    │ Blazers               ┆      ┆        ┆             ┆              ┆                    ┆        │
-    │ Minnesota             ┆ 3.0  ┆ 0.0    ┆ 1.0         ┆ 0.0          ┆ 70.0               ┆ 3.0    │
-    │ Timberwolves          ┆      ┆        ┆             ┆              ┆                    ┆        │
-    │ Oklahoma City Thunder ┆ 3.0  ┆ 0.0    ┆ 1.0         ┆ 0.0          ┆ 31.0               ┆ 3.0    │
-    │ …                     ┆ …    ┆ …      ┆ …           ┆ …            ┆ …                  ┆ …      │
-    │ Houston Rockets       ┆ 3.0  ┆ 0.0    ┆ 1.0         ┆ 0.0          ┆ 29.0               ┆ 3.0    │
-    │ Philadelphia 76ers    ┆ 3.0  ┆ 1.0    ┆ 0.75        ┆ 0.5          ┆ 12.0               ┆ -1.0   │
-    │ Atlanta Hawks         ┆ 2.0  ┆ 1.0    ┆ 0.6666667   ┆ 1.0          ┆ 47.0               ┆ -1.0   │
-    │ Toronto Raptors       ┆ 2.0  ┆ 1.0    ┆ 0.6666667   ┆ 1.0          ┆ 30.0               ┆ -1.0   │
-    └───────────────────────┴──────┴────────┴─────────────┴──────────────┴────────────────────┴────────┘
+    ┌────────────────────┬──────┬────────┬─────────────┬──────────────┬────────────────────┬────────┐
+    │ team_display_name  ┆ wins ┆ losses ┆ win_percent ┆ games_behind ┆ point_differential ┆ streak │
+    │ ---                ┆ ---  ┆ ---    ┆ ---         ┆ ---          ┆ ---                ┆ ---    │
+    │ str                ┆ f64  ┆ f64    ┆ f64         ┆ f64          ┆ f64                ┆ f64    │
+    ╞════════════════════╪══════╪════════╪═════════════╪══════════════╪════════════════════╪════════╡
+    │ San Antonio Spurs  ┆ 28.0 ┆ 6.0    ┆ 0.8235294   ┆ 0.0          ┆ 355.0              ┆ 5.0    │
+    │ Los Angeles Lakers ┆ 24.0 ┆ 8.0    ┆ 0.75        ┆ 3.0          ┆ 132.0              ┆ 1.0    │
+    │ Boston Celtics     ┆ 23.0 ┆ 8.0    ┆ 0.7419355   ┆ 0.0          ┆ 319.0              ┆ 11.0   │
+    │ Houston Rockets    ┆ 22.0 ┆ 9.0    ┆ 0.7096774   ┆ 4.5          ┆ 259.0              ┆ -1.0   │
+    │ …                  ┆ …    ┆ …      ┆ …           ┆ …            ┆ …                  ┆ …      │
+    │ Minnesota          ┆ 21.0 ┆ 12.0   ┆ 0.6363636   ┆ 6.5          ┆ 212.0              ┆ -2.0   │
+    │ Timberwolves       ┆      ┆        ┆             ┆              ┆                    ┆        │
+    │ Dallas Mavericks   ┆ 19.0 ┆ 11.0   ┆ 0.6333333   ┆ 7.0          ┆ 80.0               ┆ 4.0    │
+    │ Miami Heat         ┆ 20.0 ┆ 12.0   ┆ 0.625       ┆ 3.5          ┆ 0.0                ┆ -3.0   │
+    │ Denver Nuggets     ┆ 18.0 ┆ 12.0   ┆ 0.6         ┆ 8.0          ┆ 66.0               ┆ 4.0    │
+    └────────────────────┴──────┴────────┴─────────────┴──────────────┴────────────────────┴────────┘
 
 
 
@@ -248,10 +248,10 @@ cols = ['full_name', 'jersey', 'position_abbreviation', 'height', 'weight', 'age
     │ Devin Carter     ┆ 99     ┆ G                     ┆ 74.0   ┆ 188.0  ┆ 24  │
     │ Chris Cenac Jr.  ┆ 12     ┆ F                     ┆ 83.0   ┆ 240.0  ┆ 19  │
     │ Mike Conley      ┆ 45     ┆ G                     ┆ 73.0   ┆ 175.0  ┆ 39  │
-    │ Luka Garza       ┆ 52     ┆ C                     ┆ 82.0   ┆ 243.0  ┆ 27  │
+    │ Luka Garza       ┆ 52     ┆ C                     ┆ 82.0   ┆ 243.0  ┆ 28  │
     │ …                ┆ …      ┆ …                     ┆ …      ┆ …      ┆ …   │
     │ Ron Harper Jr.   ┆ 8      ┆ G                     ┆ 77.0   ┆ 233.0  ┆ 26  │
-    │ Sam Hauser       ┆ 30     ┆ F                     ┆ 80.0   ┆ 221.0  ┆ 28  │
+    │ Sam Hauser       ┆ 30     ┆ F                     ┆ 80.0   ┆ 221.0  ┆ 29  │
     │ Dillon Mitchell  ┆ 20     ┆ F                     ┆ 80.0   ┆ 210.0  ┆ 23  │
     │ Payton Pritchard ┆ 11     ┆ G                     ┆ 74.0   ┆ 211.0  ┆ 28  │
     └──────────────────┴────────┴───────────────────────┴────────┴────────┴─────┘
@@ -273,7 +273,7 @@ cols = ['id', 'date', 'name', 'short_name', 'season_year']
  if tsched is not None and tsched.height else 'team schedule unavailable')
 ```
 
-    ✅ team schedule 2 — 80 rows
+    ✅ team schedule 2 — 83 rows
 
 
 
@@ -311,7 +311,7 @@ cols = ['event_date', 'opponent_abbreviation', 'home_away', 'game_result', 'scor
  if gamelog is not None and gamelog.height else 'gamelog unavailable')
 ```
 
-    ✅ LeBron gamelog — 5 rows
+    ✅ LeBron gamelog — 26 rows
 
 
 
@@ -323,11 +323,11 @@ cols = ['event_date', 'opponent_abbreviation', 'home_away', 'game_result', 'scor
     │ ---        ┆ ---                   ┆ ---       ┆ ---         ┆ ---   ┆ ---    ┆ ---    ┆ ---    │
     │ str        ┆ str                   ┆ str       ┆ str         ┆ str   ┆ str    ┆ str    ┆ str    │
     ╞════════════╪═══════════════════════╪═══════════╪═════════════╪═══════╪════════╪════════╪════════╡
-    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 33     ┆ 8-15   ┆ 53.3   │
-    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 33     ┆ 5-14   ┆ 35.7   │
-    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 34     ┆ 5-13   ┆ 38.5   │
-    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 25     ┆ 4-9    ┆ 44.4   │
-    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 18     ┆ 1-1    ┆ 100.0  │
+    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 32     ┆ 8-14   ┆ 57.1   │
+    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 34     ┆ 8-16   ┆ 50.0   │
+    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 38     ┆ 7-11   ┆ 63.6   │
+    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 29     ┆ 6-14   ┆ 42.9   │
+    │ null       ┆ null                  ┆ null      ┆ null        ┆ null  ┆ 33     ┆ 6-12   ┆ 50.0   │
     └────────────┴───────────────────────┴───────────┴─────────────┴───────┴────────┴────────┴────────┘
 
 
@@ -360,19 +360,28 @@ else:
 out
 ```
 
-    ✅ player boxscore release — 995 rows
+    ✅ player boxscore release — 12488 rows
 
 
 
 
 
-    shape: (0, 6)
-    ┌──────────────────────┬───────────────────┬─────┬─────┬─────┬─────┐
-    │ athlete_display_name ┆ team_abbreviation ┆ gp  ┆ ppg ┆ rpg ┆ apg │
-    │ ---                  ┆ ---               ┆ --- ┆ --- ┆ --- ┆ --- │
-    │ str                  ┆ str               ┆ u32 ┆ f64 ┆ f64 ┆ f64 │
-    ╞══════════════════════╪═══════════════════╪═════╪═════╪═════╪═════╡
-    └──────────────────────┴───────────────────┴─────┴─────┴─────┴─────┘
+    shape: (10, 6)
+    ┌─────────────────────────┬───────────────────┬─────┬──────┬──────┬─────┐
+    │ athlete_display_name    ┆ team_abbreviation ┆ gp  ┆ ppg  ┆ rpg  ┆ apg │
+    │ ---                     ┆ ---               ┆ --- ┆ ---  ┆ ---  ┆ --- │
+    │ str                     ┆ str               ┆ u32 ┆ f64  ┆ f64  ┆ f64 │
+    ╞═════════════════════════╪═══════════════════╪═════╪══════╪══════╪═════╡
+    │ Luka Doncic             ┆ LAL               ┆ 25  ┆ 36.0 ┆ 6.5  ┆ 7.8 │
+    │ Victor Wembanyama       ┆ SA                ┆ 31  ┆ 31.9 ┆ 12.7 ┆ 2.8 │
+    │ Shai Gilgeous-Alexander ┆ OKC               ┆ 30  ┆ 30.7 ┆ 4.1  ┆ 5.2 │
+    │ Scottie Barnes          ┆ TOR               ┆ 20  ┆ 28.0 ┆ 6.8  ┆ 5.6 │
+    │ …                       ┆ …                 ┆ …   ┆ …    ┆ …    ┆ …   │
+    │ Giannis Antetokounmpo   ┆ MIA               ┆ 30  ┆ 27.2 ┆ 12.3 ┆ 5.1 │
+    │ Devin Booker            ┆ PHX               ┆ 31  ┆ 26.6 ┆ 3.1  ┆ 4.9 │
+    │ Jamal Murray            ┆ DEN               ┆ 29  ┆ 26.6 ┆ 4.4  ┆ 5.5 │
+    │ Jalen Brunson           ┆ NY                ┆ 31  ┆ 25.7 ┆ 3.0  ┆ 6.1 │
+    └─────────────────────────┴───────────────────┴─────┴──────┴──────┴─────┘
 
 
 
@@ -402,7 +411,7 @@ else:
 out
 ```
 
-    ✅ team boxscore release — 72 rows
+    ✅ team boxscore release — 956 rows
 
 
 
@@ -414,15 +423,15 @@ out
     │ ---               ┆ --- ┆ ---     ┆ ---     ┆ ---  │
     │ str               ┆ u32 ┆ f64     ┆ f64     ┆ f64  │
     ╞═══════════════════╪═════╪═════════╪═════════╪══════╡
-    │ TOR               ┆ 2   ┆ 123.5   ┆ 97.0    ┆ 26.5 │
-    │ POR               ┆ 2   ┆ 126.0   ┆ 101.5   ┆ 24.5 │
-    │ MIN               ┆ 2   ┆ 123.0   ┆ 99.5    ┆ 23.5 │
-    │ ATL               ┆ 3   ┆ 124.7   ┆ 109.0   ┆ 15.7 │
+    │ BOS               ┆ 32  ┆ 113.5   ┆ 103.2   ┆ 10.3 │
+    │ SA                ┆ 35  ┆ 114.5   ┆ 104.6   ┆ 9.9  │
+    │ HOU               ┆ 31  ┆ 117.7   ┆ 109.4   ┆ 8.3  │
+    │ MEM               ┆ 34  ┆ 115.2   ┆ 108.5   ┆ 6.7  │
     │ …                 ┆ …   ┆ …       ┆ …       ┆ …    │
-    │ OKC               ┆ 2   ┆ 106.0   ┆ 94.0    ┆ 12.0 │
-    │ MEM               ┆ 2   ┆ 117.0   ┆ 105.5   ┆ 11.5 │
-    │ HOU               ┆ 3   ┆ 121.0   ┆ 111.3   ┆ 9.7  │
-    │ LAC               ┆ 2   ┆ 119.0   ┆ 110.5   ┆ 8.5  │
+    │ DET               ┆ 32  ┆ 111.2   ┆ 107.9   ┆ 3.3  │
+    │ OKC               ┆ 32  ┆ 113.4   ┆ 110.4   ┆ 3.0  │
+    │ DAL               ┆ 30  ┆ 114.4   ┆ 111.8   ┆ 2.6  │
+    │ DEN               ┆ 30  ┆ 116.4   ┆ 114.2   ┆ 2.2  │
     └───────────────────┴─────┴─────────┴─────────┴──────┘
 
 
@@ -455,21 +464,21 @@ out
 
 
     shape: (10, 4)
-    ┌───────────────────┬──────┬─────┬──────────────┐
-    │ team_abbreviation ┆ made ┆ att ┆ three_pt_pct │
-    │ ---               ┆ ---  ┆ --- ┆ ---          │
-    │ str               ┆ i32  ┆ i32 ┆ f64          │
-    ╞═══════════════════╪══════╪═════╪══════════════╡
-    │ DET               ┆ 33   ┆ 78  ┆ 42.3         │
-    │ HOU               ┆ 40   ┆ 96  ┆ 41.7         │
-    │ LAL               ┆ 25   ┆ 60  ┆ 41.7         │
-    │ LAC               ┆ 30   ┆ 72  ┆ 41.7         │
-    │ …                 ┆ …    ┆ …   ┆ …            │
-    │ BOS               ┆ 32   ┆ 81  ┆ 39.5         │
-    │ MEM               ┆ 28   ┆ 73  ┆ 38.4         │
-    │ MIL               ┆ 45   ┆ 121 ┆ 37.2         │
-    │ NY                ┆ 27   ┆ 73  ┆ 37.0         │
-    └───────────────────┴──────┴─────┴──────────────┘
+    ┌───────────────────┬──────┬──────┬──────────────┐
+    │ team_abbreviation ┆ made ┆ att  ┆ three_pt_pct │
+    │ ---               ┆ ---  ┆ ---  ┆ ---          │
+    │ str               ┆ i32  ┆ i32  ┆ f64          │
+    ╞═══════════════════╪══════╪══════╪══════════════╡
+    │ MIN               ┆ 451  ┆ 1179 ┆ 38.3         │
+    │ BOS               ┆ 530  ┆ 1413 ┆ 37.5         │
+    │ HOU               ┆ 383  ┆ 1036 ┆ 37.0         │
+    │ LAC               ┆ 423  ┆ 1143 ┆ 37.0         │
+    │ …                 ┆ …    ┆ …    ┆ …            │
+    │ MEM               ┆ 481  ┆ 1308 ┆ 36.8         │
+    │ CLE               ┆ 458  ┆ 1254 ┆ 36.5         │
+    │ OKC               ┆ 375  ┆ 1031 ┆ 36.4         │
+    │ ORL               ┆ 443  ┆ 1221 ┆ 36.3         │
+    └───────────────────┴──────┴──────┴──────────────┘
 
 
 
@@ -502,28 +511,28 @@ else:
 out
 ```
 
-    ✅ player boxscore release — 995 rows
+    ✅ player boxscore release — 12488 rows
 
 
 
 
 
     shape: (10, 3)
-    ┌──────────────────────┬───────────────────┬────────────────┐
-    │ athlete_display_name ┆ team_abbreviation ┆ double_doubles │
-    │ ---                  ┆ ---               ┆ ---            │
-    │ str                  ┆ str               ┆ u32            │
-    ╞══════════════════════╪═══════════════════╪════════════════╡
-    │ Amen Thompson        ┆ HOU               ┆ 3              │
-    │ Trae Young           ┆ WSH               ┆ 2              │
-    │ Karl-Anthony Towns   ┆ NY                ┆ 2              │
-    │ Domantas Sabonis     ┆ SAC               ┆ 2              │
-    │ …                    ┆ …                 ┆ …              │
-    │ Victor Wembanyama    ┆ SA                ┆ 2              │
-    │ Davion Mitchell      ┆ MIA               ┆ 2              │
-    │ Jalen Johnson        ┆ ATL               ┆ 2              │
-    │ Paul Reed            ┆ DET               ┆ 1              │
-    └──────────────────────┴───────────────────┴────────────────┘
+    ┌───────────────────────┬───────────────────┬────────────────┐
+    │ athlete_display_name  ┆ team_abbreviation ┆ double_doubles │
+    │ ---                   ┆ ---               ┆ ---            │
+    │ str                   ┆ str               ┆ u32            │
+    ╞═══════════════════════╪═══════════════════╪════════════════╡
+    │ Karl-Anthony Towns    ┆ NY                ┆ 30             │
+    │ Victor Wembanyama     ┆ SA                ┆ 26             │
+    │ Nikola Jokic          ┆ DEN               ┆ 23             │
+    │ Giannis Antetokounmpo ┆ MIA               ┆ 21             │
+    │ …                     ┆ …                 ┆ …              │
+    │ Walker Kessler        ┆ LAL               ┆ 18             │
+    │ Alperen Sengun        ┆ HOU               ┆ 16             │
+    │ Trae Young            ┆ WSH               ┆ 16             │
+    │ Ivica Zubac           ┆ IND               ┆ 15             │
+    └───────────────────────┴───────────────────┴────────────────┘
 
 
 
@@ -552,13 +561,36 @@ else:
 out
 ```
 
-    ✅ standings release — 0 rows
+    ✅ standings release — 660 rows
 
 
 
 
 
-    'standings release unavailable'
+    shape: (12, 7)
+    ┌─────────────────────┬────────────┬────────┬─────────────┬────────────────────┬────────────┬──────┐
+    │ team_abbreviation   ┆ group_name ┆ losses ┆ playoffSeed ┆ pointDifferential  ┆ winPercent ┆ wins │
+    │ ---                 ┆ ---        ┆ ---    ┆ ---         ┆ ---                ┆ ---        ┆ ---  │
+    │ str                 ┆ str        ┆ f64    ┆ f64         ┆ f64                ┆ f64        ┆ f64  │
+    ╞═════════════════════╪════════════╪════════╪═════════════╪════════════════════╪════════════╪══════╡
+    │ SA                  ┆ Western    ┆ 6.0    ┆ 1.0         ┆ 355.0              ┆ 0.8235294  ┆ 28.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ LAL                 ┆ Western    ┆ 8.0    ┆ 2.0         ┆ 132.0              ┆ 0.75       ┆ 24.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ BOS                 ┆ Eastern    ┆ 8.0    ┆ 1.0         ┆ 319.0              ┆ 0.7419355  ┆ 23.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ HOU                 ┆ Western    ┆ 9.0    ┆ 3.0         ┆ 259.0              ┆ 0.7096774  ┆ 22.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ …                   ┆ …          ┆ …      ┆ …           ┆ …                  ┆ …          ┆ …    │
+    │ MIA                 ┆ Eastern    ┆ 12.0   ┆ 3.0         ┆ 0.0                ┆ 0.625      ┆ 20.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ DEN                 ┆ Western    ┆ 12.0   ┆ 7.0         ┆ 66.0               ┆ 0.6        ┆ 18.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ DET                 ┆ Eastern    ┆ 13.0   ┆ 4.0         ┆ 104.0              ┆ 0.59375    ┆ 19.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    │ ATL                 ┆ Eastern    ┆ 13.0   ┆ 5.0         ┆ 41.0               ┆ 0.580645   ┆ 18.0 │
+    │                     ┆ Conference ┆        ┆             ┆                    ┆            ┆      │
+    └─────────────────────┴────────────┴────────┴─────────────┴────────────────────┴────────────┴──────┘
 
 
 
@@ -592,19 +624,66 @@ else:
 out
 ```
 
-    ✅ shots release — 8390 rows
+    ✅ shots release — 106906 rows
 
 
 
 
 
-    shape: (0, 3)
+    shape: (1, 3)
     ┌───────────────────┬─────────────┬────────────────┐
     │ team_abbreviation ┆ threes_made ┆ pct_pts_from_3 │
     │ ---               ┆ ---         ┆ ---            │
     │ str               ┆ u32         ┆ f64            │
     ╞═══════════════════╪═════════════╪════════════════╡
+    │ BOS               ┆ 530         ┆ 51.1           │
     └───────────────────┴─────────────┴────────────────┘
+
+
+
+### 📍 Chart: a season of shots on the court
+
+[`load_nba_stats_shots`](../nba/reference/loaders/stats-2.md#load_nba_stats_shots) carries the stats API's shot locations
+(`x_legacy` / `y_legacy`, tenths of a foot from the hoop). [sdvplot](https://sdvplot.sportsdataverse.org/)'s `court_coords` moves them onto
+the court `surface("nba")` draws, here for the season's highest-volume shooter, in team colours.
+
+
+```python
+# Needs the plotting extra: pip install --pre "sportsdataverse[sdvplot,sportypy]"
+from IPython.display import Markdown, display
+
+try:
+    import matplotlib.pyplot as plt
+    import sdvplot
+    import sportypy  # noqa: F401 -- sdvplot.surface() draws with it
+except ImportError:
+    plt = None
+
+# The stats-shots release takes the START year: SEASON - 2 is the last complete season.
+stats_shots = None if plt is None else safe('stats shots release', lambda: sdv.nba.load_nba_stats_shots(seasons=SEASON - 2))
+if plt is None or stats_shots is None or stats_shots.height == 0:
+    display(Markdown('_Shot chart skipped: it needs `pip install --pre "sportsdataverse[sdvplot,sportypy]"` and the shots release._'))
+else:
+    pid, player, team, _ = (stats_shots.group_by('person_id', 'player_name', 'team_tricode').len()
+                            .sort('len', descending=True).row(0))
+    pts = sdvplot.court_coords(stats_shots.filter(pl.col('person_id') == pid))
+    made, missed = pts.filter(pl.col('shot_result') == 'Made'), pts.filter(pl.col('shot_result') != 'Made')
+
+    ax = sdvplot.surface('nba', display_range='defense')
+    ax.scatter(missed['court_x'], missed['court_y'], s=5, color='lightgrey', alpha=0.6, zorder=10, label='missed')
+    ax.scatter(made['court_x'], made['court_y'], s=7, color=sdvplot.team_colors('nba', team),
+               edgecolors='black', linewidths=0.2, zorder=10, label='made')
+    ax.set_title(f'{player} ({team}): {made.height} of {pts.height} shots made')
+    ax.legend(loc='upper right')
+    plt.show()
+```
+
+    ✅ stats shots release — 234876 rows
+
+
+
+
+![png](04_nba_intro_files/04_nba_intro_32_1.png)
 
 
 
@@ -676,28 +755,28 @@ else:
 out
 ```
 
-    ✅ injuries — 27 rows
+    ✅ injuries — 26 rows
 
 
 
 
 
     shape: (12, 2)
-    ┌───────────────────────┬────────────────┐
-    │ display_name          ┆ players_listed │
-    │ ---                   ┆ ---            │
-    │ str                   ┆ i64            │
-    ╞═══════════════════════╪════════════════╡
-    │ Dallas Mavericks      ┆ 6              │
-    │ Golden State Warriors ┆ 6              │
-    │ Oklahoma City Thunder ┆ 6              │
-    │ Philadelphia 76ers    ┆ 6              │
-    │ …                     ┆ …              │
-    │ Indiana Pacers        ┆ 4              │
-    │ Sacramento Kings      ┆ 4              │
-    │ Chicago Bulls         ┆ 3              │
-    │ Detroit Pistons       ┆ 3              │
-    └───────────────────────┴────────────────┘
+    ┌────────────────────────┬────────────────┐
+    │ display_name           ┆ players_listed │
+    │ ---                    ┆ ---            │
+    │ str                    ┆ i64            │
+    ╞════════════════════════╪════════════════╡
+    │ Oklahoma City Thunder  ┆ 9              │
+    │ Atlanta Hawks          ┆ 7              │
+    │ Golden State Warriors  ┆ 7              │
+    │ Memphis Grizzlies      ┆ 7              │
+    │ …                      ┆ …              │
+    │ Detroit Pistons        ┆ 5              │
+    │ Indiana Pacers         ┆ 5              │
+    │ LA Clippers            ┆ 5              │
+    │ Portland Trail Blazers ┆ 5              │
+    └────────────────────────┴────────────────┘
 
 
 
@@ -837,7 +916,7 @@ cols = ['athlete_display_name', 'team_abbreviation', 'starter', 'jersey', 'posit
     ╞══════════════════════╪═══════════════════╪═════════╪════════╪═══════════════╡
     │ LeBron James         ┆ LAL               ┆ true    ┆ 23     ┆ Forward       │
     │ Anthony Davis        ┆ LAL               ┆ true    ┆ 23     ┆ Forward       │
-    │ Rui Hachimura        ┆ LAL               ┆ true    ┆ 28     ┆ Forward       │
+    │ Rui Hachimura        ┆ LAL               ┆ true    ┆ 8      ┆ Forward       │
     │ Spencer Dinwiddie    ┆ LAL               ┆ true    ┆ 26     ┆ Point Guard   │
     │ …                    ┆ …                 ┆ …       ┆ …      ┆ …             │
     │ Cam Reddish          ┆ LAL               ┆ false   ┆ 5      ┆ Small Forward │
@@ -868,7 +947,7 @@ cols = ['id', 'date', 'home_display_name', 'away_display_name', 'home_score', 'a
  if sched is not None and sched.height else 'schedule release unavailable')
 ```
 
-    ✅ schedule release — 1206 rows
+    ✅ schedule release — 1231 rows
 
 
 
@@ -900,7 +979,7 @@ polars pipeline — cast the scores, sum them, sort descending.
 
 ## stats.nba.com surface (`nba_stats_*`)
 
-Beyond the ESPN wrappers, `sportsdataverse.nba` also ships **128 wrappers** for the official `stats.nba.com` API — the same source powering [nba_api](https://github.com/swar/nba_api). The module is `nba_stats` and every function is named `nba_stats_<slug>`. These are the **capture-confirmed live, non-deprecated** endpoints; deprecated and never-populated endpoints are excluded (see `ENDPOINT_HEALTH.md` in `sdv-internal-refs` for the full active/dying/barren/dead matrix).
+Beyond the ESPN wrappers, `sportsdataverse.nba` also ships **128 wrappers** for the official `stats.nba.com` API — the same source powering [nba_api](https://github.com/swar/nba_api). The module is `nba_stats` and every function is named `nba_stats_<slug>`. These are the **capture-confirmed live, non-deprecated** endpoints; deprecated endpoints and endpoints that never return rows are left out, so every wrapper listed answers with data.
 
 **League routing** is a single `league_id` parameter: `"00"` → NBA, `"20"` → G-League, `"15"` → Summer League. One stem, one host, league chosen per call.
 
@@ -931,49 +1010,17 @@ print('career result sets:', list(career.keys()) if isinstance(career, dict) els
 df
 ```
 
-    ✅ nba_stats_leaguedashplayerstats (NBA) — 582 rows
+    ⏭️  nba_stats_leaguedashplayerstats (NBA): AssetFetchError: stats.nba.com/stats/leaguedashplayerstats: fetch failed after retries: Timeout
 
 
-    ✅ nba_stats_leaguedashplayerstats (G-League) — 526 rows
+    ⏭️  nba_stats_leaguedashplayerstats (G-League): AssetFetchError: stats.nba.com/stats/leaguedashplayerstats: fetch failed after retries: Timeout
 
 
-    ✅ nba_stats_leaguedashplayerstats (Summer League) — 450 rows
+    ⏭️  nba_stats_leaguedashplayerstats (Summer League): AssetFetchError: stats.nba.com/stats/leaguedashplayerstats: fetch failed after retries: Timeout
 
 
-    ✅ nba_stats_playercareerstats (LeBron) — 14 rows
-    career result sets: ['SeasonTotalsRegularSeason', 'CareerTotalsRegularSeason', 'SeasonTotalsPostSeason', 'CareerTotalsPostSeason', 'SeasonTotalsAllStarSeason', 'CareerTotalsAllStarSeason', 'SeasonTotalsCollegeSeason', 'CareerTotalsCollegeSeason', 'SeasonTotalsShowcaseSeason', 'CareerTotalsShowcaseSeason', 'SeasonRankingsRegularSeason', 'SeasonRankingsPostSeason', 'SeasonHighs', 'CareerHighs']
-
-
-
-
-
-    shape: (582, 69)
-    ┌───────────┬────────────┬──────────┬───────────┬───┬──────────┬───────────┬───────────┬───────────┐
-    │ player_id ┆ player_nam ┆ nickname ┆ team_id   ┆ … ┆ td3_rank ┆ wnba_fant ┆ fp_high_s ┆ team_coun │
-    │ ---       ┆ e          ┆ ---      ┆ ---       ┆   ┆ ---      ┆ asy_pts_r ┆ core_rank ┆ t         │
-    │ i64       ┆ ---        ┆ str      ┆ i64       ┆   ┆ i64      ┆ ank       ┆ ---       ┆ ---       │
-    │           ┆ str        ┆          ┆           ┆   ┆          ┆ ---       ┆ i64       ┆ i64       │
-    │           ┆            ┆          ┆           ┆   ┆          ┆ i64       ┆           ┆           │
-    ╞═══════════╪════════════╪══════════╪═══════════╪═══╪══════════╪═══════════╪═══════════╪═══════════╡
-    │ 1630639   ┆ A.J.       ┆ A.J.     ┆ 161061276 ┆ … ┆ 38       ┆ 449       ┆ 454       ┆ 1         │
-    │           ┆ Lawson     ┆          ┆ 1         ┆   ┆          ┆           ┆           ┆           │
-    │ 1631260   ┆ AJ Green   ┆ AJ       ┆ 161061274 ┆ … ┆ 38       ┆ 139       ┆ 167       ┆ 1         │
-    │           ┆            ┆          ┆ 9         ┆   ┆          ┆           ┆           ┆           │
-    │ 1642358   ┆ AJ Johnson ┆ AJ       ┆ 161061274 ┆ … ┆ 38       ┆ 413       ┆ 412       ┆ 2         │
-    │           ┆            ┆          ┆ 2         ┆   ┆          ┆           ┆           ┆           │
-    │ 203932    ┆ Aaron      ┆ Aaron    ┆ 161061274 ┆ … ┆ 38       ┆ 241       ┆ 250       ┆ 1         │
-    │           ┆ Gordon     ┆          ┆ 3         ┆   ┆          ┆           ┆           ┆           │
-    │ …         ┆ …          ┆ …        ┆ …         ┆ … ┆ …        ┆ …         ┆ …         ┆ …         │
-    │ 1630192   ┆ Zeke Nnaji ┆ Zeke     ┆ 161061274 ┆ … ┆ 38       ┆ 371       ┆ 373       ┆ 1         │
-    │           ┆            ┆          ┆ 3         ┆   ┆          ┆           ┆           ┆           │
-    │ 1630533   ┆ Ziaire     ┆ Ziaire   ┆ 161061275 ┆ … ┆ 38       ┆ 233       ┆ 244       ┆ 1         │
-    │           ┆ Williams   ┆          ┆ 1         ┆   ┆          ┆           ┆           ┆           │
-    │ 1629627   ┆ Zion       ┆ Zion     ┆ 161061274 ┆ … ┆ 38       ┆ 70        ┆ 65        ┆ 1         │
-    │           ┆ Williamson ┆          ┆ 0         ┆   ┆          ┆           ┆           ┆           │
-    │ 1642389   ┆ Zyon       ┆ Zyon     ┆ 161061275 ┆ … ┆ 38       ┆ 537       ┆ 533       ┆ 1         │
-    │           ┆ Pullin     ┆          ┆ 0         ┆   ┆          ┆           ┆           ┆           │
-    └───────────┴────────────┴──────────┴───────────┴───┴──────────┴───────────┴───────────┴───────────┘
-
+    ⏭️  nba_stats_playercareerstats (LeBron): AssetFetchError: stats.nba.com/stats/playercareerstats: fetch failed after retries: Timeout
+    career result sets: None
 
 
 
@@ -1000,21 +1047,21 @@ out
 
 
     shape: (10, 5)
-    ┌───────────────────┬──────────────────────┬───────────────────────┬────────────┬────────────┐
-    │ date              ┆ home_display_name    ┆ away_display_name     ┆ home_score ┆ away_score │
-    │ ---               ┆ ---                  ┆ ---                   ┆ ---        ┆ ---        │
-    │ str               ┆ str                  ┆ str                   ┆ i32        ┆ i32        │
-    ╞═══════════════════╪══════════════════════╪═══════════════════════╪════════════╪════════════╡
-    │ 2026-10-25T01:00Z ┆ Denver Nuggets       ┆ New Orleans Pelicans  ┆ 141        ┆ 135        │
-    │ 2026-10-23T20:00Z ┆ Milwaukee Bucks      ┆ Chicago Bulls         ┆ 125        ┆ 132        │
-    │ 2026-10-21T23:00Z ┆ Orlando Magic        ┆ Atlanta Hawks         ┆ 125        ┆ 132        │
-    │ 2026-10-25T02:00Z ┆ Phoenix Suns         ┆ Golden State Warriors ┆ 131        ┆ 122        │
-    │ …                 ┆ …                    ┆ …                     ┆ …          ┆ …          │
-    │ 2026-10-25T00:00Z ┆ Chicago Bulls        ┆ Washington Wizards    ┆ 120        ┆ 124        │
-    │ 2026-10-21T23:00Z ┆ Washington Wizards   ┆ Milwaukee Bucks       ┆ 128        ┆ 116        │
-    │ 2026-10-24T23:30Z ┆ Philadelphia 76ers   ┆ Milwaukee Bucks       ┆ 127        ┆ 116        │
-    │ 2026-10-22T00:00Z ┆ New Orleans Pelicans ┆ Indiana Pacers        ┆ 120        ┆ 123        │
-    └───────────────────┴──────────────────────┴───────────────────────┴────────────┴────────────┘
+    ┌───────────────────┬────────────────────┬────────────────────────┬────────────┬────────────┐
+    │ date              ┆ home_display_name  ┆ away_display_name      ┆ home_score ┆ away_score │
+    │ ---               ┆ ---                ┆ ---                    ┆ ---        ┆ ---        │
+    │ str               ┆ str                ┆ str                    ┆ i32        ┆ i32        │
+    ╞═══════════════════╪════════════════════╪════════════════════════╪════════════╪════════════╡
+    │ 2026-11-23T00:00Z ┆ Chicago Bulls      ┆ Denver Nuggets         ┆ 145        ┆ 151        │
+    │ 2026-11-13T00:00Z ┆ Washington Wizards ┆ Detroit Pistons        ┆ 140        ┆ 144        │
+    │ 2026-10-25T01:00Z ┆ Denver Nuggets     ┆ New Orleans Pelicans   ┆ 141        ┆ 135        │
+    │ 2026-12-19T00:30Z ┆ Boston Celtics     ┆ Utah Jazz              ┆ 144        ┆ 129        │
+    │ …                 ┆ …                  ┆ …                      ┆ …          ┆ …          │
+    │ 2026-11-03T01:00Z ┆ Memphis Grizzlies  ┆ New Orleans Pelicans   ┆ 134        ┆ 135        │
+    │ 2026-11-19T00:00Z ┆ Miami Heat         ┆ Milwaukee Bucks        ┆ 137        ┆ 130        │
+    │ 2026-11-16T00:00Z ┆ Washington Wizards ┆ Houston Rockets        ┆ 119        ┆ 147        │
+    │ 2026-10-28T03:00Z ┆ Los Angeles Lakers ┆ Portland Trail Blazers ┆ 129        ┆ 136        │
+    └───────────────────┴────────────────────┴────────────────────────┴────────────┴────────────┘
 
 
 

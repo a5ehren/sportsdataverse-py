@@ -64,7 +64,7 @@ no live API). Click any name for the full reference.
 ## 🔌 Setup
 
 ```sh
-pip install sportsdataverse
+pip install --pre sportsdataverse
 ```
 
 No API key needed — ESPN, Fox and the parquet loaders are all open. 😊
@@ -116,7 +116,7 @@ print("teams:", teams.shape)
 teams.select(["team_id", "team_location", "team_name", "team_abbreviation", "team_is_active"]).head()
 ```
 
-    teams: (362, 14)
+    teams: (365, 14)
 
 
 
@@ -297,16 +297,16 @@ out
     │ ---     ┆ --- ┆ ---  ┆ ---  ┆ ---  │
     │ str     ┆ str ┆ str  ┆ str  ┆ str  │
     ╞═════════╪═════╪══════╪══════╪══════╡
-    │ 1       ┆ 37  ┆ null ┆ null ┆ null │
-    │ 2       ┆ 37  ┆ null ┆ null ┆ null │
-    │ 3       ┆ 37  ┆ null ┆ null ┆ null │
-    │ 4       ┆ 36  ┆ null ┆ null ┆ null │
-    │ 5       ┆ 36  ┆ null ┆ null ┆ null │
-    │ 6       ┆ 35  ┆ null ┆ null ┆ null │
-    │ 7       ┆ 35  ┆ null ┆ null ┆ null │
-    │ 8       ┆ 35  ┆ null ┆ null ┆ null │
-    │ 9       ┆ 35  ┆ null ┆ null ┆ null │
-    │ 10      ┆ 35  ┆ null ┆ null ┆ null │
+    │ 1       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 2       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 3       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 4       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 5       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 6       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 7       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 8       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 9       ┆ 17  ┆ null ┆ null ┆ null │
+    │ 10      ┆ 17  ┆ null ┆ null ┆ null │
     └─────────┴─────┴──────┴──────┴──────┘
 
 
@@ -384,7 +384,7 @@ print("player box rows:", pbox.shape)
     .head(10))
 ```
 
-    player box rows: (198586, 55)
+    player box rows: (198586, 66)
 
 
 
@@ -402,8 +402,8 @@ print("player box rows:", pbox.shape)
     │ Tyler Thomas         ┆ Hofstra                 ┆ 33  ┆ 22.5 │
     │ Xavier Johnson       ┆ S Illinois              ┆ 32  ┆ 22.2 │
     │ David Jones          ┆ Memphis                 ┆ 32  ┆ 21.8 │
-    │ Tyson Acuff          ┆ E Michigan              ┆ 27  ┆ 21.7 │
     │ Dalton Knecht        ┆ Tennessee               ┆ 36  ┆ 21.7 │
+    │ Tyson Acuff          ┆ E Michigan              ┆ 27  ┆ 21.7 │
     │ Tucker DeVries       ┆ Drake                   ┆ 34  ┆ 21.6 │
     │ Jordan Sears         ┆ UT Martin               ┆ 32  ┆ 21.6 │
     └──────────────────────┴─────────────────────────┴─────┴──────┘
@@ -488,7 +488,7 @@ print("team box rows:", tbox.shape)
     .head(10))
 ```
 
-    team box rows: (12480, 57)
+    team box rows: (12480, 86)
 
 
 
@@ -738,16 +738,16 @@ out
     │ ---   ┆ --- ┆ --- ┆ --- ┆ ---  ┆ ---      │
     │ str   ┆ str ┆ str ┆ str ┆ str  ┆ str      │
     ╞═══════╪═════╪═════╪═════╪══════╪══════════╡
-    │ 1     ┆ 37  ┆ 21  ┆ 16  ┆ null ┆ null     │
-    │ 2     ┆ 35  ┆ 21  ┆ 15  ┆ null ┆ null     │
-    │ 3     ┆ 35  ┆ 18  ┆ 17  ┆ null ┆ null     │
-    │ 4     ┆ 35  ┆ 23  ┆ 13  ┆ null ┆ null     │
-    │ 5     ┆ 35  ┆ 15  ┆ 20  ┆ null ┆ null     │
-    │ 6     ┆ 35  ┆ 19  ┆ 18  ┆ null ┆ null     │
-    │ 7     ┆ 35  ┆ 30  ┆ 9   ┆ null ┆ null     │
-    │ 8     ┆ 35  ┆ 19  ┆ 16  ┆ null ┆ null     │
-    │ 9     ┆ 34  ┆ 29  ┆ 6   ┆ null ┆ null     │
-    │ 10    ┆ 34  ┆ 36  ┆ 3   ┆ null ┆ null     │
+    │ 1     ┆ 17  ┆ 2   ┆ 15  ┆ null ┆ null     │
+    │ 2     ┆ 17  ┆ 5   ┆ 12  ┆ null ┆ null     │
+    │ 3     ┆ 17  ┆ 5   ┆ 12  ┆ null ┆ null     │
+    │ 4     ┆ 17  ┆ 9   ┆ 8   ┆ null ┆ null     │
+    │ 5     ┆ 16  ┆ 9   ┆ 7   ┆ null ┆ null     │
+    │ 6     ┆ 16  ┆ 3   ┆ 13  ┆ null ┆ null     │
+    │ 7     ┆ 16  ┆ 9   ┆ 7   ┆ null ┆ null     │
+    │ 8     ┆ 16  ┆ 5   ┆ 11  ┆ null ┆ null     │
+    │ 9     ┆ 16  ┆ 8   ┆ 8   ┆ null ┆ null     │
+    │ 10    ┆ 16  ┆ 8   ┆ 8   ┆ null ┆ null     │
     └───────┴─────┴─────┴─────┴──────┴──────────┘
 
 
@@ -771,7 +771,7 @@ print("season pbp rows:", season_pbp.shape)
     .head(10))
 ```
 
-    season pbp rows: (2004997, 62)
+    season pbp rows: (2004997, 163)
 
 
 
@@ -1073,7 +1073,13 @@ import os
 
 from sportsdataverse.mbb import torvik_ratings
 
-safe("torvik ratings", lambda: torvik_ratings(year=2025))
+# barttorvik.com answers HTTP 403 to cloud and CI machines, which is where the docs page is rendered.
+try:
+    torvik = torvik_ratings(year=2025)
+    print(f"✅ torvik ratings: {torvik.height} teams")
+except AssetFetchError as e:
+    torvik = None
+    print("Torvik blocks automated requests; run this locally" if "HTTP 403" in str(e) else f"⏭️  torvik ratings: {e}")
 
 if os.environ.get("KENPOM_EMAIL") and os.environ.get("KENPOM_PASSWORD"):
     from sportsdataverse.mbb import kenpom_ratings
@@ -1084,5 +1090,5 @@ else:
 
 ```
 
-    ⏭️  torvik ratings: AssetFetchError: barttorvik.com/2025_team_results.csv answered HTTP 403
+    Torvik blocks automated requests; run this locally
     no KenPom credentials - skipping kenpom_* (set KENPOM_EMAIL / KENPOM_PASSWORD)
